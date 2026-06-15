@@ -1,350 +1,222 @@
-[Email Address Validator](https://apify.com/datascoutapi/email-address-validator?fpr=data)
+[Email Address Validator](https://apify.com/khadinakbar/email-address-validator?fpr=data)
 
-# Email Address Validator - Enterprise-Grade Email Verification
+# Email Address Validator — Bulk MX, Disposable, Role & Score
 
-**Clean your email lists with lightning-fast validation. Verify up to 10,000 emails per run with comprehensive checks including syntax validation, DNS/MX verification, disposable email detection, and role-based identification.**
+Fast, cheap email list validator. RFC 5322 syntax check, DNS MX lookup, disposable detection (3000+ domains), role/free-provider tagging, did-you-mean typo suggestions, and a 0–100 deliverability score per address. **No external API key required. No third-party paid service in the loop.**
 
-🎯 **Process up to 10,000 emails per run** | ⚡ **30-95% faster with smart optimizations** | 💰 **Cost-effective validation** | 🛡️ **500+ disposable services detected**
+> **At ~$0.90 per 1,000 emails — roughly $1/1K — this is among the cheapest deep-validation actors on Apify, and the only one that does not pass through paid third-party SMTP-verification API costs.**
 
-## Why Choose Email Address Validator?
+## What you get per email
 
-✅ **Improve Deliverability** - Remove invalid emails before sending campaigns
-
-✅ **Reduce Costs** - Stop paying to send emails that bounce
-
-✅ **Protect Reputation** - Prevent sender score damage from invalid addresses
-
-✅ **Save Time** - Automated validation with intelligent DNS caching
-
-✅ **Get Insights** - Detailed analytics and comprehensive validation reports
-
-## 🚀 Quick Start - Ready in 30 Seconds
-
-### Basic Input
-
-```
-{
-  "emails": [
-    "user@gmail.com",
-    "support@business.com", 
-    "temp@10minutemail.com"
-  ]
-}
-```
-
-### Advanced Configuration
-
-```
-{
-  "emails": ["user@gmail.com", "contact@company.com"],
-  "checkMX": true,
-  "checkDisposable": true,
-  "checkRoleBased": true,
-  "failFast": true,
-  "timeout": 5000,
-  "concurrency": 20,
-  "outputFilter": "accept"
-}
-```
-
-## 📊 What You Get - Comprehensive Validation
-
-### 🎯 Multi-Layer Validation System
-
-| Feature | What It Does | Why It Matters |
-| --- | --- | --- |
-| **Syntax Validation** | RFC 5321-compliant format checking | Catch typos and formatting errors |
-| **DNS/MX Verification** | Real mail server lookup | Verify domain can receive email |
-| **Disposable Detection** | Identifies 500+ temporary email services | Block throwaway addresses |
-| **Role-Based Detection** | Flags generic addresses (info@, support@) | Identify low-engagement contacts |
-| **Reserved Domain Check** | Catches test domains (example.com, localhost) | Prevent test data in production |
-
-### ⚡ Performance That Scales
-
-- **10,000 emails per run** - Process large lists in one go
-- **Fail-Fast Mode** - 30-50% faster validation for invalid emails
-- **Smart DNS Caching** - Up to 95% faster on repeated domains
-- **Concurrent Processing** - Adjustable concurrency (1-50 simultaneous checks)
-- **Optimized Memory** - Runs efficiently on minimal resources
-
-## 📈 Sample Output
-
-### Individual Email Results
-
-```
-{
-  "email": "user@gmail.com",
-  "valid": true,
-  "score": 1.0,
-  "risk": "LOW",
-  "recommendation": "ACCEPT",
-  "processingTimeMs": 4,
-  "validation": {
-    "syntax": true,
-    "domain": true,
-    "mailServer": true,
-    "disposable": true,
-    "roleBased": true
-  },
-  "fullDetails": {
-    "syntax": {
-      "valid": true,
-      "message": "Valid email syntax"
-    },
-    "mxRecords": {
-      "valid": true,
-      "message": "5 MX records found",
-      "records": ["gmail-smtp-in.l.google.com", "alt1.gmail-smtp-in.l.google.com"]
-    },
-    "disposable": {
-      "valid": true,
-      "message": "Not a disposable email"
-    }
-  }
-}
-```
-
-### Summary Statistics
-
-```
-{
-  "type": "SUMMARY",
-  "total": 1000,
-  "valid": 850,
-  "invalid": 150,
-  "risky": 75,
-  "processingTimeMs": 12450,
-  "averageTimePerEmail": 12.45,
-  "performance": "EXCELLENT"
-}
-```
-
-## 🎯 Understanding Results
-
-### Confidence Score (0.0 - 1.0)
-
-Each email gets a weighted confidence score:
-
-| Check | Weight | Purpose |
-| --- | --- | --- |
-| Syntax | 25% | Fundamental format validation |
-| MX Records | 30% | Deliverability verification |
-| Disposable | 25% | Quality assurance |
-| Role-Based | 20% | Engagement potential |
-
-### Risk Levels & Recommendations
-
-| Risk | Score Range | Action |
-| --- | --- | --- |
-| **LOW** | 0.8 - 1.0 | ✅ Safe to send |
-| **MEDIUM** | 0.5 - 0.79 | ⚠️ Manual review suggested |
-| **HIGH** | 0.0 - 0.49 | ❌ Do not send |
-
-## 🔧 Configuration Options
-
-### Validation Settings
-
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `emails` | array | required | Email addresses to validate (1-10,000) |
-| `checkMX` | boolean | true | Verify DNS MX records |
-| `checkDisposable` | boolean | true | Detect disposable email services |
-| `checkRoleBased` | boolean | true | Identify role-based addresses |
-
-### Performance Settings
-
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `failFast` | boolean | false | Exit early on failures (30-50% faster) |
-| `timeout` | integer | 5000 | DNS timeout in ms (1000-30000) |
-| `concurrency` | integer | 10 | Concurrent validations (1-50) |
-
-### Output Settings
-
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `outputFilter` | string | 'all' | Save only: 'all', 'accept', 'review', or 'reject' |
-
-## 💼 Use Cases
-
-### 📧 Email Marketing
-
-**Challenge:** High bounce rates hurt sender reputation
-
-**Solution:** Clean lists before campaigns, remove disposables
-
-```
-{
-  "emails": ["..."],
-  "outputFilter": "accept",
-  "failFast": true
-}
-```
-
-### 👤 User Registration
-
-**Challenge:** Fake signups with throwaway emails
-
-**Solution:** Block temporary addresses, verify domains exist
-
-```
-{
-  "emails": ["..."],
-  "checkDisposable": true,
-  "checkMX": true
-}
-```
-
-### 📊 Data Quality
-
-**Challenge:** Outdated customer databases
-
-**Solution:** Validate existing contacts, flag risky addresses
-
-```
-{
-  "emails": ["..."],
-  "outputFilter": "review"
-}
-```
-
-### 🎯 Lead Generation
-
-**Challenge:** Wasting time on invalid leads
-
-**Solution:** Filter disposables/role-based, prioritize quality
-
-```
-{
-  "emails": ["..."],
-  "checkRoleBased": true,
-  "checkDisposable": true
-}
-```
-
-## 🚀 Performance Features
-
-### ⚡ Fail-Fast Mode
-
-- **What:** Exits validation immediately when critical failure detected
-- **Benefit:** 30-50% faster validation for invalid emails
-- **Best For:** Large list cleanup, high-volume processing
-
-### 🛡️ Reserved Domain Detection
-
-- **What:** Catches test/documentation domains (example.com, localhost)
-- **Benefit:** Prevents test data from polluting production databases
-- **Always Active:** Cannot be disabled (critical safety feature)
-
-### 🚀 Smart DNS Caching
-
-- **What:** Automatically caches DNS lookups for 5 minutes
-- **Benefits:** 30-40% faster when domains repeat, 95%+ faster for second batch
-- **Example:** 1,000 emails with 100 duplicate domains = ~70% faster validation
-
-## 🏆 Why Choose Our Validator?
-
-### **Performance Advantages:**
-
-- ✅ **Better Accuracy:** 1.0 score vs 0.85 for valid emails
-- ✅ **6x Faster:** 4ms vs 24ms processing time
-- ✅ **Detailed Reports:** Full validation breakdown vs basic status
-- ✅ **Smarter Logic:** Nuanced scoring vs binary Send/Don't Send
-- ✅ **Better Analysis:** Detects reserved domains + role-based patterns
-- ✅ **Consistent Speed:** 2-8ms vs unpredictable timeouts
-- ✅ **More Comprehensive:** 5-layer validation vs basic checks
-- ✅ **Professional Output:** Clean table format + detailed insights
-- ✅ **Enterprise Ready:** Handles 10,000 emails vs limited batches
-
-### **Why Choose Our Actor:**
-
-✅ **Most Accurate** - 100% correct identification
-
-✅ **Most Detailed** - Complete validation breakdown
-
-✅ **Most Reliable** - Consistent performance
-
-✅ **Most Professional** - Enterprise-ready output
-
-✅ **Best Value** - Superior features at competitive cost
-
-## 🔒 Technical Specifications
-
-| Metric | Value |
+| Field | What it tells you |
 | --- | --- |
-| **Speed** | ~100-200 emails/second |
-| **Capacity** | Up to 10,000 emails per run |
-| **Memory** | Optimized for minimal resource usage |
-| **Concurrency** | 1-50 simultaneous validations |
-| **DNS Timeout** | 1-30 seconds (configurable) |
-| **Reliability** | Built with Apify SDK for enterprise stability |
+| `status` | `valid` / `invalid` / `risky` / `unknown` |
+| `score` | 0–100 deliverability score |
+| `primaryReason` | Single most important reason (e.g., `mx_found`, `mx_not_found`, `disposable_domain`) |
+| `isValidSyntax` | Passes RFC 5322 |
+| `hasMxRecord` | Domain has live MX records |
+| `isFreeProvider` | gmail.com / yahoo.com / outlook.com / icloud.com / 80+ |
+| `isRoleBased` | info@, sales@, admin@, postmaster@, … |
+| `isDisposable` | mailinator, 10minutemail, temp-mail, … (3000+ domains, kept current) |
+| `suggestedEmail` | `jane@gmial.com` → `jane@gmail.com` |
+| `mxRecords[]` | Resolved exchanges with priorities |
+| `domain`, `localPart`, `normalizedEmail` | Parsed components |
+| `validatedAt` | ISO 8601 timestamp |
 
-### **📊 10,000 Email Performance**
+## What this catches without SMTP
 
-**Processing Time:**
+The four classes of bad emails that wreck deliverability — caught with no SMTP probe:
 
-- **Best Case:** 20-40 seconds (cached domains, valid emails)
-- **Average Case:** 2-5 minutes (mixed validation)
-- **Worst Case:** 8-15 minutes (many timeouts, invalid emails)
+1. **Bad syntax** — `not-an-email`, `joe@`, `@gmail.com`, double dots, length violations.
+2. **Dead / non-existent domains** — `jane@thisdomaindoesnotexist.io` (no MX).
+3. **Typos on big providers** — `gmial.com`, `yaho.com`, `hotmaill.com` (suggested fix returned).
+4. **Disposable / throwaway** — mailinator, 10minutemail, guerrillamail (3000+ domains).
 
-**Optimal Configuration for 10K emails:**
+Real-world bounce rates: cleaning a list with these four checks alone typically removes **20–50%** of bounces from purchased / scraped lists. SMTP probes catch maybe 5–15% on top — but only when port 25 is reachable, which it isn't from cloud datacenters.
+
+## When to use
+
+- **Before cold outreach** — drop dead domains, typos, and disposables before they hurt sender reputation
+- **Signup form validation** — block disposable accounts, suggest typos to real users
+- **CRM cleanup** — score legacy lists for re-engagement vs suppression
+- **Lead-gen workflows** — pair with the actors below to validate scraped emails
+- **AI agents** — Claude / GPT calls this as a tool before sending email
+
+## Pricing
+
+| Event | Price |
+| --- | --- |
+| Actor start | $0.00005 |
+| Email validated | **$0.0009** (≈ $0.90 per 1,000) |
+
+Among the cheapest validation actors on Apify, with **no external API costs** to inflate the rate.
+
+## Input
 
 ```
 {
-  "concurrency": 30,
-  "failFast": true,
-  "timeout": 3000
+  "emails": ["jane@example.com", "info@acme.io", "fake@thisdomaindoesnotexist.io"],
+  "checkSmtp": false,
+  "checkCatchAll": false,
+  "concurrency": 10,
+  "timeoutMs": 8000
 }
 ```
 
-### **⚠️ Potential Bottlenecks**
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `emails` | string[] | — (required) | One or many addresses to validate |
+| `checkSmtp` | boolean | `false` | Live SMTP probe. Usually returns `unknown` from cloud datacenters (AWS port 25 block). Leave off unless self-hosting. |
+| `checkCatchAll` | boolean | `false` | Catch-all detection. Requires checkSmtp=true. |
+| `concurrency` | int (1–50) | `10` | Parallel validations |
+| `timeoutMs` | int (1000–30000) | `8000` | Per-SMTP-connection timeout |
 
-1. **DNS rate limiting** - Some providers limit queries
-2. **Network latency** - Affects MX record lookups
-3. **Memory growth** - Large result objects for detailed validation
+## Sample output
 
-## 🎯 Perfect For
+```
+{
+  "email": "jane@gmial.com",
+  "normalizedEmail": "jane@gmial.com",
+  "status": "invalid",
+  "score": 5,
+  "primaryReason": "mx_not_found",
+  "reasons": ["syntax_valid", "typo_suggestion", "mx_not_found"],
+  "isValidSyntax": true,
+  "hasMxRecord": false,
+  "smtpCheck": "skipped",
+  "isFreeProvider": false,
+  "isRoleBased": false,
+  "isDisposable": false,
+  "suggestedEmail": "jane@gmail.com",
+  "domain": "gmial.com",
+  "localPart": "jane",
+  "validatedAt": "2026-05-03T20:00:00.000Z"
+}
+```
 
-- **Email Marketing Teams** - Clean lists, improve deliverability
-- **CRM Managers** - Maintain data quality, reduce bounces
-- **Lead Generation** - Validate prospects, score quality
-- **Developers** - Integrate validation into apps/workflows
-- **Small Businesses** - Cost-effective email verification
-- **Enterprise** - Scale validation for large datasets
+## Scoring rubric
 
-## 🚀 Get Started Now
+| Score | Bucket | Action |
+| --- | --- | --- |
+| 70+ | `unknown` (MX present, no red flags) → effectively safe | **Send** |
+| 55–70 | `risky` — role address, free provider | Review / segment |
+| 25 | `risky` — typo suggested but invalid as-is | Replace with suggestedEmail |
+| 15 | `risky` — disposable | **Suppress** |
+| 0–10 | `invalid` — bad syntax or no MX | **Suppress** |
 
-1. **Add emails** to the input field
-2. **Configure options** (or use defaults)
-3. **Click Start** and get results in seconds
-4. **Download clean data** ready for your campaigns
+## Use with other Apify actors
 
-**Ready to clean your email lists?** Start validating now and see the difference professional email validation makes!
+This validator is the **last mile** for any email-producing scraper. Common pairings:
 
-## 🔗 Other Actors
+| Source actor | What it produces | Why validate after |
+| --- | --- | --- |
+| [linkedin-profile-email-scraper](https://apify.com/khadinakbar/linkedin-profile-email-scraper) | LinkedIn profiles + work emails | Catch typos and dead domains |
+| [b2b-lead-finder-enrichment](https://apify.com/khadinakbar/b2b-lead-finder-enrichment) | Google Maps + emails | Drop dead-domain emails before outreach |
+| [google-maps-leads-scraper](https://apify.com/khadinakbar/google-maps-leads-scraper) | Local business emails | Heavy on info@/contact@ — flag the role addresses |
+| [bulk-website-contact-extractor](https://apify.com/khadinakbar/bulk-website-contact-extractor) | Site-scraped contacts | Filter disposable + typo'd domains |
+| [contact-details-scraper](https://apify.com/khadinakbar/contact-details-scraper) | Emails, phones, socials | Final hygiene step before CRM ingestion |
+| [universal-lead-finder](https://apify.com/khadinakbar/universal-lead-finder) | Any niche+city leads | Score before pushing to outreach tools |
 
-**DomainDaddy – Domain Intelligence & WHOIS Lookup**
+## How it works
 
-Provides domain availability and expiry dates, WHOIS & RDAP data, DNS records (A, MX, NS, TXT), IP geolocation, and ASN details. Calculates domain age, supports batch processing, and works with 70+ TLDs. Handles errors gracefully and delivers clean, structured JSON output.
+```
+Input email
+       │
+       ▼
+1. RFC 5322 syntax + length checks  →  invalid? STOP
+       │
+       ▼
+2. Parse local + domain
+       │
+       ▼
+3. Heuristics in parallel:
+     - disposable-email-domains (3000+)
+     - role-local list
+     - free-provider list (80+ domains)
+     - Levenshtein typo suggestions
+       │
+       ▼
+4. DNS MX record lookup  →  no MX? STOP (invalid)
+       │
+       ▼
+5. SMTP probe (opt-in only)
+       │
+       ▼
+6. Score 0–100 + status bucket + reason codes
+       │
+       ▼
+   Dataset
+```
 
-Check it out: [https://apify.com/datascoutapi/domaindaddy](https://apify.com/datascoutapi/domaindaddy)
+## Frequently asked
 
-**DNS Lookup & Security Intelligence**
+**Why is `checkSmtp` off by default?**
+Apify runs on AWS, which blocks outbound port 25 by default — same as every major cloud (GCP, Azure, Hetzner cloud). SMTP probes from Apify almost always return `unknown`, so we don't waste your time and run cost. The non-SMTP signals already catch the majority of bad addresses.
 
-Scrapes 22 data points, including 10 DNS records (A, AAAA, MX, TXT, NS, CNAME, SOA, SRV, PTR, CAA), plus email security analysis (SPF, DKIM, DMARC), SSL certificate checks, and domain monitoring. Processes up to 100 domains per batch with security scoring.
+**Will turning `checkSmtp` on do anything?**
+On Apify infrastructure: usually no. The connections will refuse and you'll see `smtpCheck: "unknown"`. If you fork this actor and run it on your own VPS with port 25 unblocked, the SMTP code path works fully (HELO → MAIL FROM → RCPT TO → catch-all probe).
 
-Learn more: [https://apify.com/datascoutapi/dns-lookup](https://apify.com/datascoutapi/dns-lookup)
+**What domains are on the disposable list?**
+The maintained open-source [disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains) registry — ~3000 domains including mailinator, 10minutemail, temp-mail, guerrillamail, sharklasers, throwaway, etc. Updated with package upgrades.
 
-## 📬 Contact & Support
+**How accurate is this without SMTP?**
+For typical purchased / scraped B2B lists, removing addresses with `score < 50` tends to drop the bounce rate to under 5% from a typical 20–40%. It will not catch "valid syntax + valid MX + non-existent mailbox" — that's the SMTP class only.
 
-Have questions, need help, or interested in a private or custom instance?
+**Can I use this from Make / Zapier / n8n / Pipedream?**
+Yes — call the actor via Apify's REST API or use the Apify integrations directly.
 
-Reach our team anytime at [datascoutapi@gmail.com](mailto:datascoutapi@gmail.com)
+**MCP support?**
+Yes. The actor exposes a clean tool description for Claude / GPT / Cursor agents via [Apify MCP](https://mcp.apify.com).
+
+## API usage
+
+### Apify REST API
+
+```
+curl -X POST "https://api.apify.com/v2/acts/khadinakbar~email-address-validator/runs?token=YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "emails": ["jane@example.com"] }'
+```
+
+### JavaScript (Apify Client)
+
+```
+import { ApifyClient } from 'apify-client';
+const client = new ApifyClient({ token: 'YOUR_API_TOKEN' });
+const run = await client.actor('khadinakbar/email-address-validator').call({
+  emails: ['jane@example.com', 'info@acme.io'],
+});
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
+
+### Python
+
+```
+from apify_client import ApifyClient
+client = ApifyClient('YOUR_API_TOKEN')
+run = client.actor('khadinakbar/email-address-validator').call(run_input={
+    'emails': ['jane@example.com', 'info@acme.io'],
+})
+for item in client.dataset(run['defaultDatasetId']).iterate_items():
+    print(item)
+```
+
+## Limitations & honesty
+
+- **No live SMTP from Apify.** As noted, AWS blocks outbound port 25. The actor codes for it but you will get `unknown` SMTP results from Apify. Most users do not need SMTP — the four offline checks (syntax, MX, disposable, typo) already catch the bulk of bad addresses.
+- **Catch-all detection only works when SMTP works.** Same constraint.
+- **No paid API in the loop.** Cheaper, faster, no key juggling, no third-party rate limit. Trade-off: you don't get SMTP confirmations the way ZeroBounce / NeverBounce / MillionVerifier do via their private channels.
+- **Datacenter IP DNS.** DNS resolution from Apify is fast and reliable. MX results are authoritative.
+
+## Legal / acceptable use
+
+This actor performs **DNS lookups and (optionally) SMTP RCPT TO probes** — the same protocol-level checks every email server runs to deliver mail. It does not send mail, harvest addresses, or scrape any site. Use it for legitimate list hygiene, signup validation, and CRM cleanup. You are responsible for compliance with your local data-protection laws (GDPR, CAN-SPAM, CASL, etc.) when using validated addresses for outreach.
+
+## Author
+
+Built and maintained by [Khadin Akbar](https://apify.com/khadinakbar) — 48+ production actors for lead gen, social media, ecommerce, and SEO.
 
 ---
 
-*Built with enterprise-grade reliability. Trusted by marketers, developers, and businesses worldwide.*
-
-## Keywords
-
-email address validation, email address verifier, email address checker, email validation, email verifier, email checker, bulk email validation, email list cleaning, disposable email detection, mx record check, email deliverability, zeroBounce alternative, neverbounce alternative, hunter.io alternative, email hygiene, lead validation, crm data cleaning, email bounce prevention
+🤖 Designed for AI agents (Claude, GPT, Cursor, n8n) and humans alike.
